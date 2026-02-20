@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  calculations Calculation[]
+}
+
+model Calculation {
+  id           String   @id @default(cuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id])
+  salary       Float
+  deposit      Float
+  interestRate Float
+  termYears    Int
+  overpayment  Float?
+  propertyPrice Float
+  loanAmount   Float
+  monthlyPayment Float
+  interestSaved Float
+  monthsSaved  Int
+  createdAt    DateTime @default(now())
+}
+
+model AffordabilityRule {
+  id String @id @default(cuid())
+  salaryMultiplier Float @default(4.5)
+}

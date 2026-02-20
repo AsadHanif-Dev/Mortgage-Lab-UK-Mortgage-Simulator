@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next { height: 100%; }
+body { @apply bg-slate-950 text-slate-100 antialiased overflow-x-hidden; }
+
+.container { @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+@layer components {
+	.card {
+		@apply rounded-2xl bg-slate-900/60 p-6 shadow-2xl ring-1 ring-slate-800/50 backdrop-blur-xl border border-slate-800/30 transition-all duration-300 hover:bg-slate-900/70 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)];
+	}
+
+	.card-accent {
+		@apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-6 text-white shadow-2xl shadow-indigo-500/20;
+	}
+
+	.card-accent:before {
+		content: "";
+		@apply absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/10;
+	}
+
+	.card-accent:after {
+		content: "";
+		@apply absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-white/10;
+	}
+
+	.card-title {
+		@apply text-lg font-semibold text-slate-100;
+	}
+
+	.label {
+		@apply text-sm font-medium text-slate-300;
+	}
+
+	.input {
+		@apply mt-2 w-full rounded-lg border border-slate-700/50 bg-slate-800/50 px-3 py-2 text-sm text-slate-100 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 placeholder:text-slate-500;
+	}
+
+	.btn-primary {
+		@apply inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all hover:brightness-110 hover:shadow-indigo-500/40 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:cursor-not-allowed disabled:opacity-60;
+	}
+
+	.btn-secondary {
+		@apply inline-flex items-center justify-center rounded-lg border border-slate-700/50 bg-slate-800/50 px-4 py-2 text-sm font-semibold text-slate-100 shadow-sm transition-all hover:bg-slate-800/70 hover:border-slate-600 hover:-translate-y-0.5;
+	}
+}
+
+.glow {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.glow:before,
+.glow:after {
+	content: "";
+	position: absolute;
+	border-radius: 9999px;
+	filter: blur(100px);
+	opacity: 0.3;
+	animation: float 20s ease-in-out infinite;
+}
+
+.glow:before {
+	width: 600px;
+	height: 600px;
+	right: -200px;
+	top: -250px;
+	background: radial-gradient(circle at center, rgba(99, 102, 241, 0.8), rgba(168, 85, 247, 0.4), transparent 70%);
+	animation-delay: 0s;
+}
+
+.glow:after {
+	width: 700px;
+	height: 700px;
+	left: -250px;
+	bottom: -300px;
+	background: radial-gradient(circle at center, rgba(59, 130, 246, 0.7), rgba(147, 51, 234, 0.3), transparent 70%);
+	animation-delay: -10s;
+}
+
+@keyframes float {
+	0%, 100% { transform: translate(0, 0) scale(1); }
+	25% { transform: translate(50px, -50px) scale(1.1); }
+	50% { transform: translate(0, -100px) scale(1.05); }
+	75% { transform: translate(-50px, -50px) scale(1.1); }
+}
+
+@keyframes pulse-glow {
+	0%, 100% { opacity: 0.5; filter: blur(0px); }
+	50% { opacity: 1; filter: blur(4px); }
+}
+
+.animate-pulse-glow {
+	animation: pulse-glow 3s ease-in-out infinite;
+}
